@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ACESSIBILIDADE - Screen Reader Only */
+
+/* Esconde visualmente, mas mantem a acessibilidade para leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Quando o elemento recebe foco, ele aparece para leitores de tela */
+.sr-only:focus,
+.sr-only:active {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* MELHORAR INDICADOR DE FOCO (Acessibilidade) */
+
+/* Indicador de foco visível e consistente para leitores de tela */
+*:focus-visible {
+  outline: 2px solid theme("colors.blue.500");
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Foco específico para dark mode */
+.dark *:focus-visible {
+  outline-color: theme("colors.blue.400");
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+.dark {
+  --background: #1f2937;
+  --foreground: #f3f4f6;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: system-ui, -apple-system, sans-serif;
+}

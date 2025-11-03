@@ -1,5 +1,6 @@
 -- Schemas fornecidos pelo usuário
 
+-- 1. Criar internship_leaders (FK para directus_users será adicionada depois via populate_all.sql)
 create table if not exists public.internship_leaders (
   id serial not null,
   status character varying(255) not null default 'draft'::character varying,
@@ -10,8 +11,7 @@ create table if not exists public.internship_leaders (
   user_id uuid not null,
   position character varying(255) null,
   department character varying(255) null,
-  constraint internship_leaders_pkey primary key (id),
-  constraint internship_leaders_user_id_foreign foreign key (user_id) references directus_users (id)
+  constraint internship_leaders_pkey primary key (id)
 ) tablespace pg_default;
 
 create index if not exists internship_leaders_status_idx on public.internship_leaders using btree (status) tablespace pg_default;
@@ -19,6 +19,7 @@ create index if not exists internship_leaders_department_idx on public.internshi
 create index if not exists internship_leaders_user_id_idx on public.internship_leaders using btree (user_id) tablespace pg_default;
 create index if not exists internship_leaders_phone_idx on public.internship_leaders using btree (phone_number) tablespace pg_default;
 
+-- 2. Criar talents (FK para directus_users será adicionada depois via populate_all.sql, FK para internship_leaders OK)
 create table if not exists public.talents (
   id uuid not null,
   date_created timestamp with time zone null,
@@ -45,9 +46,7 @@ create table if not exists public.talents (
   constraint talents_pkey primary key (id),
   constraint talents_phone_number_unique unique (phone_number),
   constraint talents_user_id_unique unique (user_id),
-  constraint talents_leader_id_foreign foreign key (leader_id) references internship_leaders (id) on delete set null,
-  constraint talents_target_role_id_foreign foreign key (target_role_id) references target_roles (id) on delete set null,
-  constraint talents_user_id_foreign foreign key (user_id) references directus_users (id)
+  constraint talents_leader_id_foreign foreign key (leader_id) references internship_leaders (id) on delete set null
 ) tablespace pg_default;
 
 create index if not exists talents_user_id_idx on public.talents using btree (user_id) tablespace pg_default;
@@ -57,9 +56,9 @@ create index if not exists talents_date_range_idx on public.talents using btree 
 create index if not exists idx_talents_orchestrator_state on public.talents using btree (orchestrator_state) tablespace pg_default;
 create index if not exists idx_talents_reset_count on public.talents using btree (reset_count) tablespace pg_default;
 create index if not exists idx_talents_pdi_plan_ready on public.talents using btree (pdi_plan_ready) tablespace pg_default where (pdi_plan_ready = true);
-create index if not exists talents_target_role_id_idx on public.talents using btree (target_role_id) tablespace pg_default;
 create index if not exists talents_phone_idx on public.talents using btree (phone_number) tablespace pg_default;
 
+-- 3. Criar target_roles (com FK para talents via populate_all.sql)
 create table if not exists public.target_roles (
   id serial not null,
   date_created timestamp with time zone null,
@@ -77,4 +76,5 @@ create table if not exists public.target_roles (
   constraint target_roles_talent_id_foreign foreign key (talent_id) references talents (id) on delete cascade
 ) tablespace pg_default;
 
-
+-- Índice para target_roles
+create index if not exists target_roles_talent_id_idx on public.target_roles using btree (talent_id) tablespace pg_default;
