@@ -173,7 +173,7 @@ Credenciais padrão:
 
 #### 1.5 Criar as coleções no Directus
 
-Após ter logado com seu **email** e **senha**, a próxima etapa consiste em clicar no botão "_Create Collection_". Irá aparecer a opção de criar uma nova coleção, basta fechar esta janela e será possível verificar as tabelas necessárias na parte inferior (_Internship Leaders_, _Talents_ e _Target Roles_).
+Após ter logado com seu **email** e **senha**, a próxima etapa consiste em clicar no botão "_Create Collection_" (Estará na opção _Content_, na barra de opções do lado esquerdo). Irá aparecer a opção de criar uma nova coleção, basta fechar esta janela e será possível verificar as tabelas necessárias na parte inferior (_Internship Leaders_, _Talents_ e _Target Roles_).
 Agora, basta clicar em cada uma delas para ativá-las. Obs: necessário clicar e, em seguida, retornar com "<-". Estaremos em "Settings -> Data Model".
 
 #### 1.6 Executar o script sql "populate_all.sql"
