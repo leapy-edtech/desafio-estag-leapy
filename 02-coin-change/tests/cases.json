@@ -9,5 +9,65 @@
   {
     "input": { "coins": [5, 10, 25], "amount": 30 },
     "output": { "minCoins": 2 }
+  },
+  {
+    "description": "Teste com moedas não ordenadas",
+    "input": { "coins": [25, 10, 5, 1], "amount": 67 },
+    "output": { "minCoins": 6 }
+  },
+  {
+    "description": "Valor grande com moedas grandes",
+    "input": { "coins": [1, 5, 10, 25, 50, 100], "amount": 289 },
+    "output": { "minCoins": 9 }
+  },
+  {
+    "description": "Caso onde greedy falharia mas DP funciona",
+    "input": { "coins": [1, 3, 4], "amount": 6 },
+    "output": { "minCoins": 2 }
+  },
+  {
+    "description": "Múltiplas moedas pequenas",
+    "input": { "coins": [1, 2, 3, 4, 5], "amount": 100 },
+    "output": { "minCoins": 20 }
+  },
+  {
+    "description": "Impossível - amount menor que o menor valor da moeda",
+    "input": { "coins": [3, 5, 7], "amount": 1 },
+    "output": { "minCoins": -1 }
+  },
+  {
+    "description": "Impossível - moedas maiores que o valor",
+    "input": { "coins": [10, 20, 50], "amount": 5 },
+    "output": { "minCoins": -1 }
+  },
+  {
+    "description": "Moeda e amount com mesmos valores",
+    "input": { "coins": [42], "amount": 42 },
+    "output": { "minCoins": 1 }
+  },
+  {
+    "description": "Moedas primas",
+    "input": { "coins": [2, 3, 5, 7, 11], "amount": 23 },
+    "output": { "minCoins": 3 }
+  },
+  {
+    "description": "Casos onde DP é necessário vs greedy",
+    "input": { "coins": [2, 5, 6, 10], "amount": 13 },
+    "output": { "minCoins": 3 }
+  },
+  {
+    "description": "Valor zero com diferentes moedas",
+    "input": { "coins": [1, 5, 10], "amount": 0 },
+    "output": { "minCoins": 0 }
+  },
+  {
+    "description": "Moeda única e amount muito grande",
+    "input": { "coins": [1], "amount": 1000 },
+    "output": { "minCoins": 1000 }
+  },
+  {
+    "description": "Muitas moedas e amount médio",
+    "input": { "coins": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "amount": 99 },
+    "output": { "minCoins": 10 }
   }
 ]
