@@ -154,7 +154,7 @@ Isso irá:
 #### 1.3 Verificar status dos containers
 
 ```bash
-docker-compose ps
+docker ps
 ```
 
 Você deve ver dois containers rodando:
