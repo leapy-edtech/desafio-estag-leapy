@@ -1,2 +1,2 @@
-command: "node solution.js"
+command: "node dist/solution.js"
 workdir: "."

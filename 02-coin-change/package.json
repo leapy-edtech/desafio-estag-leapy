@@ -4,9 +4,18 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
-    "test": "node tests/harness.js"
+    "test": "npm run build && node tests/harness.js",
+    "test:ci": "./test:ci.sh",
+    "build": "tsc",
+    "start": "node dist/solution.js",
+    "dev": "ts-node solution.ts"
   },
   "dependencies": {
     "yaml": "^2.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2"
   }
 }
