@@ -5,6 +5,7 @@
   "type": "commonjs",
   "scripts": {
     "test": "npm run build && node tests/harness.js",
+    "test:ci": "./test:ci.sh",
     "build": "tsc",
     "start": "node dist/solution.js",
     "dev": "ts-node solution.ts"
