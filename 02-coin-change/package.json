@@ -1,12 +1,9 @@
 {
   "name": "coin-change",
   "version": "1.0.0",
-  "private": true,
-  "type": "commonjs",
+  "main": "index.js",
   "scripts": {
+    "start": "node index.js",
     "test": "node tests/harness.js"
-  },
-  "dependencies": {
-    "yaml": "^2.4.5"
   }
 }
