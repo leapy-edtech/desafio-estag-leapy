@@ -1,90 +1,175 @@
-# Desafio 01 — Interface de Talentos
+﻿🧠 Desafio Técnico - Interface Talent (Leapy)
 
-Construa uma interface com lista de talentos, filtros e paginação usando os dados do Postgres/Directus deste projeto (bônus por usar Next.js).
+Este projeto implementa a interface de listagem de talentos (frontend) e o backend em Directus + PostgreSQL conforme o desafio técnico da Leapy.
 
-Você deve fornecer instruções claras de como rodar o projeto (back + front). Sem essas instruções, o projeto não será avaliado.
+📚 Sumário
 
-## Objetivo
+🧩 Visão Geral
 
-- Listagem de talentos com:
-  - Barra de busca por `directus_users.email` (via join com `talents.user_id -> directus_users.id`)
-  - Filtros (quanto mais, melhor pontuação):
-    - `department`, `current_status`, `pdi_plan_ready`, `orchestrator_state`
-    - intervalo `start_date`/`end_date`
-    - `leader_id`, `target_role_id`
-  - Ordenação: por `date_updated` (desc) e opcionalmente outras
-  - Paginação server-side
-- Exibir contagem de resultados, estado de carregamento e erros
-- Responsividade e acessibilidade
+⚙️ Estrutura do Projeto
 
-## Stack
+🖥️ Backend (Directus)
 
-- Backend de dados: Postgres + Directus (fornecidos via docker-compose)
-- Frontend: livre (bônus: Next.js + TypeScript)
-- Integração: usar API REST/GraphQL do Directus ou um BFF (ex.: Next.js Route Handlers)
+💻 Frontend (Next.js + Tailwind)
 
-## Como rodar localmente
+🔑 Permissões e Configurações
 
-1. Pré-requisitos: Docker e Docker Compose
-2. Copie o env exemplo e ajuste portas/credenciais se necessário:
+📸 Evidências e Demonstração
 
-```bash
-cp directus/.env.example directus/.env
-```
+🧠 Decisões e Trade-offs
 
-3. Suba os serviços:
+📦 Scripts Úteis
 
-```bash
-docker compose -f directus/docker-compose.yml up -d --build
-```
+👩‍💻 Autora
 
-4. Aguarde o Directus iniciar. O `schema.sql` e `seed.sql` serão aplicados automaticamente (ver compose).
-5. Use os exemplos em `api/rest.http` para testar endpoints/filters.
+🧩 Visão Geral
 
-## Esquema e Dados
+O projeto tem como objetivo:
 
-- Os schemas reais estão em `directus/seed/schema.sql`:
-  - `public.talents`
-  - `public.internship_leaders`
-  - `public.target_roles`
-  - (o Directus provisiona `directus_users`)
-- Os dados fictícios devem ser gerados em `directus/seed/seed.sql` (~100 talentos, com relacionamentos válidos).
+Consumir e exibir uma lista de talentos cadastrados no Directus.
 
-Observação: candidatos que não usarem Directus devem criar uma tabela de usuários compatível com o campo de busca por email (join por `user_id`).
+Mostrar campos como nome, telefone, status, cargo e líder.
 
-## Directus — Dicas e Referências
+Permitir fácil instalação local com Docker + Node.js.
 
-- Documentação oficial: [Directus Documentation](https://directus.io/docs/)
-- API: consulte os endpoints REST/GraphQL e autenticação (tokens) na doc.
-- Busca por email: é comum expor o relacionamento com usuários via `fields=*,user_id.email`.
-- CORS/ENV: ajuste `PUBLIC_URL`, tokens e origens conforme seu frontend.
+Status da entrega:
+✅ Backend funcional e populado via seed
+✅ Frontend integrado e listando talentos
+✅ Permissões ajustadas no Public Role
+✅ Prints, logs e vídeo de demonstração incluídos
 
-## Extensions Customizadas (Opcional)
+⚙️ Estrutura do Projeto
 
-Você pode estender o Directus criando extensions customizadas no diretório `directus/extensions/`.
+01-interface-talent/
+├── directus/ (Backend - Docker + Postgres + Directus)
+│ ├── docker-compose.yml
+│ ├── seed/
+│ │ ├── schema.sql
+│ │ └── seed.sql
+├── my-leapy-frontend/ (Frontend - Next.js + Tailwind)
+│ ├── src/
+│ ├── evidence/ (prints, logs e vídeo de demonstração)
+│ │ ├── frontend_list.png
+│ │ ├── public_role.png
+│ │ ├── talents_query.png
+│ │ ├── demo_interface.mp4
+│ │ └── docker_ps.txt
+│ ├── package.json
+│ └── README.md
+└── README.md
 
-### Tipos de Extensions Disponíveis
+🖥️ Backend (Directus)
+🚀 Rodando o Directus
 
-- **API Endpoints**: [criar rotas API customizadas](https://directus.io/docs/guides/extensions/api-extensions/endpoints)
-- **Event Hooks**: [executar código durante eventos](https://directus.io/docs/guides/extensions/api-extensions/hooks)
-- **Bundles**: [agrupar múltiplas extensions](https://directus.io/docs/guides/extensions/bundles)
+Pré-requisitos: Docker e Docker Compose instalados
+1️⃣ Vá até a pasta:
+cd 01-interface-talent/directus
+2️⃣ Suba o container:
+docker compose up -d
 
-Consulte `directus/extensions/README.md` para instruções detalhadas sobre como criar e desenvolver extensions.
+Painel Admin: http://localhost:8055/admin
 
-**Nota**: Extensions são opcionais mas são valorizadas na avaliação, especialmente para cenários que requerem lógica de backend customizada além da API padrão do Directus.
+API pública: http://localhost:8055/items/talents
 
-## Requisitos Técnicos
+Credenciais padrão:
+Usuário: admin@example.com
 
-- Debounce na busca, paginação server-side, evitar N+1
-- Tratamento de erros e estados vazios
-- Qualidade de código, organização e documentação
-- CORS e ENV configurados corretamente para integração frontend-backend
+Senha: directus
 
-## Entrega
+🗄️ Estrutura do banco
 
-- Código + README com instruções claras de setup (back + front), variáveis de ambiente e scripts. Sem essas instruções, o projeto não será avaliado
-- Abra um PR com descrição das decisões, trade-offs e, se possível, screenshots/GIFs
+internship_leaders
 
-## Exemplos de Endpoints
+target_roles
 
-Consulte `api/rest.http` para exemplos de filtros, paginação e join para buscar por email.
+talents
+Criadas por schema.sql e populadas por seed.sql.
+
+🧪 Testar funcionamento
+
+Acesse:
+http://localhost:8055/items/talents
+
+Se retornar JSON com 12 talentos → tudo certo ✅
+Se der 403 → confira permissões (abaixo).
+
+💻 Frontend (Next.js + Tailwind)
+🧩 Rodando o Frontend
+
+Pré-requisito: Node.js 18+
+cd 01-interface-talent/my-leapy-frontend
+npm install
+npm run dev
+
+Depois, acesse:
+👉 http://localhost:3000
+
+A listagem dos talentos será carregada da API pública do Directus.
+
+🎨 Stack utilizada
+
+Next.js 15 (TypeScript)
+
+Tailwind via CDN
+
+Fetch API para integração direta com o Directus
+
+🔑 Permissões e Configurações
+
+No Directus:
+
+Vá em Settings → Roles & Permissions → Public
+
+Dê permissão READ nas coleções:
+
+talents
+
+target_roles
+
+internship_leaders
+
+📸 Print de referência: public_role.png
+
+📸 Evidências e Demonstração
+
+Estão na pasta my-leapy-frontend/evidence.
+
+Inclui:
+✅ frontend_list.png → listagem de talentos
+✅ public_role.png → permissões configuradas
+✅ talents_query.png → teste da API
+✅ docker_ps.txt → containers rodando
+✅ demo_interface.mp4 → vídeo mostrando a interface
+
+🎥 Ver vídeo: my-leapy-frontend/evidence/demo_interface.mp4
+
+🧠 Decisões e Trade-offs
+
+Tailwind via CDN para evitar conflitos de build
+
+Backend isolado via Docker
+
+Foco em funcionalidade real e integração
+
+Sem autenticação (leitura pública)
+
+Estrutura modular e pronta pra expansão
+
+📦 Scripts Úteis
+Backend
+
+docker compose up -d → subir containers
+docker compose down → parar containers
+docker ps → verificar containers
+
+Frontend
+
+npm install → instalar dependências
+npm run dev → iniciar servidor local
+
+👩‍💻 Autora
+
+Ana Luiza
+Desafio Técnico Leapy 2025
+📅 Entrega: Novembro de 2025
+
