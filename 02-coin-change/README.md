@@ -1,47 +1,118 @@
 # Desafio 02 — Coin Change
 
-Implemente uma solução para o problema de Coin Change. Linguagem livre, mas você deve fornecer um `Dockerfile` e um `runner.yml` descrevendo como executar sua solução via CLI.
+# Implementação — Gabriel S. Nascimento
 
-## Contrato de I/O (obrigatório)
+## Descrição da Solução
 
-- Entrada (stdin) JSON: `{ "coins": number[], "amount": number }`
-- Saída (stdout) JSON: `{ "minCoins": number }`
+A solução foi implementada em **Node.js**, utilizando o paradigma de **programação dinâmica (bottom-up)**.  
+O algoritmo calcula o menor número de moedas necessárias para formar o valor alvo (`amount`), retornando `-1` caso seja impossível.
 
-Exemplo:
-
-```json
-{ "coins": [1, 2, 5], "amount": 11 }
+**Pseudocódigo:**
+```
+dp[0] = 0
+para cada moeda em coins:
+    para x de moeda até amount:
+        dp[x] = min(dp[x], dp[x - moeda] + 1)
+retorna dp[amount] se possível, senão -1
 ```
 
-```json
-{ "minCoins": 3 }
+**Complexidade:**
+- Tempo: O(n * amount)  
+- Espaço: O(amount)
+
+
+## Estrutura do Projeto
+
+```
+02-coin-change/
+├── src/
+│   └── coinChange.js          # Implementação da lógica DP
+├── tests/
+│   ├── cases.json             # Casos de teste fornecidos pelo desafio
+│   ├── harness.js             # Runner de testes do CI
+├── Dockerfile                 # Imagem Docker para execução no CI
+├── package.json               # Dependências e scripts de teste
+├── runner.yml                 # Configuração do comando de execução
+├── solution.js                # Script principal (stdin → stdout)
+└── README.md                  # Documentação (este arquivo)
 ```
 
-## Como rodar os testes
 
-Localmente:
+## Como Executar a Solução
 
+### 1. Executar localmente (sem Docker)
 ```bash
-npm install
-npm test
+echo '{ "coins": [1,2,5], "amount": 11 }' | node solution.js
+# Saída esperada:
+# {"minCoins":3}
 ```
 
-No CI (GitHub Actions) os testes serão executados automaticamente ao abrir o PR.
+Ou usando um arquivo:
+```bash
+type input.json | node solution.js
+```
+Conteúdo do `input.json`:
+```json
+{ "coins": [1,2,5], "amount": 11 }
+```
 
-## Requisitos
 
-- Fornecer `Dockerfile` que constrói uma imagem capaz de executar o comando definido em `runner.yml`.
-- Manter o contrato de I/O e saída estritamente conforme descrito.
-- Opcional: testes próprios adicionais e documentação.
+### 2. Executar via Docker (recomendado)
+**Construir a imagem:**
+```bash
+docker build -t coin-change .
+```
 
-## Arquivos fornecidos
+**Executar o container:**
+```bash
+echo '{ "coins": [1,2,5], "amount": 11 }' | docker run -i --rm coin-change
+```
 
-- `tests/cases.json` — casos de teste oficiais
-- `tests/harness.js` — test runner genérico
-- `runner.yml` — contrato do comando de execução
+**Saída esperada:**
+```json
+{"minCoins":3}
+```
 
-## Observações importantes
 
-- Você deve propor e implementar sua própria solução. Nenhum código de solução está incluído neste repositório.
-- Garanta que sua solução siga o contrato de I/O descrito acima.
-- O `Dockerfile` deve ser capaz de construir uma imagem que execute o comando definido em `runner.yml`.
+## Dockerfile
+
+```dockerfile
+FROM node:18
+
+WORKDIR /app
+COPY . .
+RUN npm install
+
+CMD ["node", "solution.js"]
+```
+
+Este `Dockerfile` cria uma imagem leve e compatível com o `runner.yml`, garantindo que o container execute o comando:
+```bash
+node solution.js
+```
+
+
+## Decisões Técnicas
+
+- **Abordagem:** Programação dinâmica bottom-up para garantir corretude.  
+- **Formato I/O:** Entrada e saída JSON via stdin/stdout conforme contrato oficial.  
+- **Docker:** Configurado para execução direta com o comando `node solution.js`.  
+- **Testes:** Validado manualmente com Node e Docker antes do envio do PR.  
+- **Trade-offs:** Simplicidade e robustez priorizadas; poderia ser otimizado em memória para valores muito altos.
+
+
+## Testes de Validação
+
+| coins         | amount | saída esperada |
+|----------------|--------|----------------|
+| [1,2,5]        | 11     | 3              |
+| [2]            | 3      | -1             |
+| [1]            | 0      | 0              |
+| [1,5,10,25]    | 100    | 4              |
+
+
+## Autor
+
+**Gabriel S. Nascimento**  
+Estudante de Engenharia de Software — Inteli  
+GitHub: [github.com/gabrielsnascimento](https://github.com/gabrielsnascimento)
