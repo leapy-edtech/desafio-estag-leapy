@@ -1,46 +1,152 @@
-# Desafio de Estágio — Leapy
+# Desafio 02 — Coin Change
 
-Repositório com dois desafios independentes:
+Solução implementada em Python para o problema de Coin Change usando programação dinâmica.
 
-- 01 — Interface (lista de talentos) usando Postgres/Directus (bônus) e Next.js (bônus)
-- 02 — Coin Change (algoritmo) com testes e CI linguagem-agnósticos (via Docker)
+## Descrição
 
-Cada candidato deve fazer fork, implementar e abrir PR com sua solução. Leia os READMEs dentro de cada diretório.
+Esta solução encontra o número mínimo de moedas necessárias para formar um valor específico, dado um conjunto de denominações de moedas disponíveis. O algoritmo utiliza programação dinâmica para resolver o problema de forma eficiente.
 
-## Sumário
+## Contrato de I/O
 
-- `01-interface-talent/` — Instruções, `docker-compose` com Directus/Postgres, `schema.sql`/`seed.sql`, exemplos de endpoints
-- `02-coin-change/` — Enunciado, contrato de I/O, `tests` (harness e cases), `runner.yml` e exemplos (Node/Python)
-- `.github/workflows/` — Workflows de CI
+- **Entrada (stdin)**: JSON `{ "coins": number[], "amount": number }`
+- **Saída (stdout)**: JSON `{ "minCoins": number }`
 
-## Requisitos de Submissão
+### Exemplo
 
-1. Faça fork deste repositório
-2. Crie uma branch por desafio (`feat/interface-seunome`, `feat/coin-change-seunome`)
-3. Implemente sua solução e atualize o README do desafio com instruções claras de setup/execução
-4. Abra um PR por desafio descrevendo decisões, trade-offs e incluindo screenshots/GIFs quando aplicável
-5. Para o desafio de interface, forneça instruções claras de como rodar o projeto (back + front). Sem essas instruções, o projeto não será avaliado. Deploy público é opcional
+**Entrada:**
+```json
+{ "coins": [1, 2, 5], "amount": 11 }
+```
 
-## Critérios de Avaliação (resumo)
+**Saída:**
+```json
+{ "minCoins": 3 }
+```
 
-- Interface (60%):
-  - Correção e filtros (25%)
-  - UX/UI e acessibilidade (15%)
-  - Código/arquitetura/performance (15%)
-  - Testes e docs (5%)
-- Coin Change (40%):
-  - Correção (25%)
-  - Qualidade e complexidade (10%)
-  - Testes e docs (5%)
+## Requisitos
 
-Detalhes completos nos READMEs de cada desafio.
+- Python 3.11 ou superior
+- Node.js e npm (para executar os testes oficiais)
+- Docker (opcional, para execução via container)
 
-## Directus — Referências e Guia Rápido
+## Setup
 
-- Este repositório inclui um ambiente de dados baseado em Directus + Postgres para o desafio de interface (veja `01-interface-talent/directus/docker-compose.yml`).
-- Para conhecer recursos, API (REST/GraphQL), SDK e guias de integração frontend, consulte a documentação oficial do Directus: [Directus Documentation](https://directus.io/docs/)
-- Passos típicos:
-  - Subir o ambiente com Docker Compose
-  - Configurar variáveis de ambiente conforme `.env.example`
-  - Popular o banco com `schema.sql` e `seed.sql`
-  - Consumir a API do Directus no frontend (REST/GraphQL) ou via um BFF
+### 1. Instalar dependências Python
+
+Para executar os testes unitários, instale as dependências:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Instalar dependências Node.js
+
+Para executar os testes oficiais:
+
+```bash
+npm install
+```
+
+## Execução
+
+### Execução Local
+
+A solução lê JSON do stdin e escreve JSON no stdout:
+
+```bash
+echo '{"coins": [1, 2, 5], "amount": 11}' | python solution.py
+```
+
+**Saída esperada:**
+```json
+{"minCoins": 3}
+```
+
+### Execução via Docker
+
+1. **Construir a imagem Docker:**
+```bash
+docker build -t coin-change .
+```
+
+2. **Executar o container:**
+```bash
+echo '{"coins": [1, 2, 5], "amount": 11}' | docker run -i coin-change
+```
+
+## Testes
+
+### Testes Oficiais (Harness)
+
+Os testes oficiais validam o contrato de I/O:
+
+```bash
+npm test
+```
+
+### Testes Unitários (pytest)
+
+Os testes unitários cobrem diversos cenários e casos extremos:
+
+```bash
+pytest test_solution.py -v
+```
+
+Ou usando Python diretamente:
+
+```bash
+python -m pytest test_solution.py -v
+```
+
+**Nota:** No CI (GitHub Actions) os testes serão executados automaticamente ao abrir o PR.
+
+## Estrutura do Projeto
+
+```
+02-coin-change/
+├── solution.py          # Implementação do algoritmo
+├── test_solution.py     # Testes unitários (27 casos)
+├── Dockerfile           # Containerização da solução
+├── runner.yml           # Configuração do comando de execução
+├── requirements.txt     # Dependências Python
+├── package.json         # Dependências Node.js
+└── tests/
+    ├── cases.json       # Casos de teste oficiais
+    └── harness.js       # Test runner genérico
+```
+
+## Algoritmo
+
+A solução utiliza programação dinâmica:
+
+- **Complexidade temporal**: O(n × m), onde n é o valor e m é o número de moedas
+- **Complexidade espacial**: O(n)
+
+O algoritmo preenche uma tabela `dp` onde `dp[i]` representa o número mínimo de moedas necessárias para formar o valor `i`. Para cada valor de 1 até `amount`, o algoritmo tenta usar cada moeda disponível e atualiza o mínimo quando encontra uma solução melhor.
+
+## Exemplos de Uso
+
+### Exemplo 1: Caso básico
+```bash
+echo '{"coins": [1, 2, 5], "amount": 11}' | python solution.py
+# Saída: {"minCoins": 3}
+```
+
+### Exemplo 2: Caso impossível
+```bash
+echo '{"coins": [2], "amount": 3}' | python solution.py
+# Saída: {"minCoins": -1}
+```
+
+### Exemplo 3: Valor zero
+```bash
+echo '{"coins": [1], "amount": 0}' | python solution.py
+# Saída: {"minCoins": 0}
+```
+
+## Observações
+
+- A solução segue o contrato de I/O estritamente conforme descrito
+- O `Dockerfile` constrói uma imagem capaz de executar o comando definido em `runner.yml`
+- Todos os testes oficiais e unitários passam com sucesso
+- O código segue as melhores práticas Python (PEP 8, type hints, docstrings)
