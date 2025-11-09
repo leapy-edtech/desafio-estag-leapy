@@ -1,46 +1,142 @@
-# Desafio de Estágio — Leapy
+# Como Executar o Projeto
 
-Repositório com dois desafios independentes:
+## Desafio 01 — Interface de Talentos
 
-- 01 — Interface (lista de talentos) usando Postgres/Directus (bônus) e Next.js (bônus)
-- 02 — Coin Change (algoritmo) com testes e CI linguagem-agnósticos (via Docker)
+### Pré-requisitos
 
-Cada candidato deve fazer fork, implementar e abrir PR com sua solução. Leia os READMEs dentro de cada diretório.
+- **Docker** e **Docker Compose** instalados
+- **Node.js** 18+ e **npm** (ou yarn/pnpm) instalados
+- Portas disponíveis: `3000` (frontend), `8055` (Directus), `5432` (PostgreSQL)
 
-## Sumário
+### Setup do Backend (Directus + PostgreSQL)
 
-- `01-interface-talent/` — Instruções, `docker-compose` com Directus/Postgres, `schema.sql`/`seed.sql`, exemplos de endpoints
-- `02-coin-change/` — Enunciado, contrato de I/O, `tests` (harness e cases), `runner.yml` e exemplos (Node/Python)
-- `.github/workflows/` — Workflows de CI
+1. Navegue até o diretório do backend:
 
-## Requisitos de Submissão
+```bash
+cd 01-interface-talent/directus
+```
 
-1. Faça fork deste repositório
-2. Crie uma branch por desafio (`feat/interface-seunome`, `feat/coin-change-seunome`)
-3. Implemente sua solução e atualize o README do desafio com instruções claras de setup/execução
-4. Abra um PR por desafio descrevendo decisões, trade-offs e incluindo screenshots/GIFs quando aplicável
-5. Para o desafio de interface, forneça instruções claras de como rodar o projeto (back + front). Sem essas instruções, o projeto não será avaliado. Deploy público é opcional
+2. Copie o arquivo de exemplo de variáveis de ambiente:
 
-## Critérios de Avaliação (resumo)
+```bash
+cp .env.example .env
+```
 
-- Interface (60%):
-  - Correção e filtros (25%)
-  - UX/UI e acessibilidade (15%)
-  - Código/arquitetura/performance (15%)
-  - Testes e docs (5%)
-- Coin Change (40%):
-  - Correção (25%)
-  - Qualidade e complexidade (10%)
-  - Testes e docs (5%)
+3. (Opcional) Edite o arquivo `.env` se precisar ajustar portas ou credenciais.
 
-Detalhes completos nos READMEs de cada desafio.
+4. Suba os serviços com Docker Compose:
 
-## Directus — Referências e Guia Rápido
+```bash
+docker compose -f docker-compose.yml up -d --build
+```
 
-- Este repositório inclui um ambiente de dados baseado em Directus + Postgres para o desafio de interface (veja `01-interface-talent/directus/docker-compose.yml`).
-- Para conhecer recursos, API (REST/GraphQL), SDK e guias de integração frontend, consulte a documentação oficial do Directus: [Directus Documentation](https://directus.io/docs/)
-- Passos típicos:
-  - Subir o ambiente com Docker Compose
-  - Configurar variáveis de ambiente conforme `.env.example`
-  - Popular o banco com `schema.sql` e `seed.sql`
-  - Consumir a API do Directus no frontend (REST/GraphQL) ou via um BFF
+5. Aguarde alguns segundos para o Directus iniciar completamente. O `schema.sql` e `seed.sql` serão aplicados automaticamente durante a inicialização do PostgreSQL.
+
+6. Verifique se os serviços estão rodando:
+
+```bash
+docker compose -f docker-compose.yml ps
+```
+
+7. Acesse o painel administrativo do Directus em: http://localhost:8055
+   - Email: `admin@example.com` (ou o valor de `ADMIN_EMAIL` no `.env`)
+   - Senha: `admin` (ou o valor de `ADMIN_PASSWORD` no `.env`)
+
+8. (Opcional) Registre as coleções manualmente no Directus executando o script SQL. Copie o conteúdo de `directus/seed/register-collections.sql` e execute no painel SQL do Directus.
+
+### Setup do Frontend (Next.js)
+
+1. Navegue até o diretório do frontend:
+
+```bash
+cd 01-interface-talent/frontend
+```
+
+2. Instale as dependências:
+
+```bash
+npm install
+# ou
+yarn install
+# ou
+pnpm install
+```
+
+3. Crie um arquivo `.env.local` na raiz do diretório `frontend` com as seguintes variáveis:
+
+```env
+NEXT_PUBLIC_DIRECTUS_URL=http://localhost:8055
+NEXT_PUBLIC_DIRECTUS_TOKEN=
+```
+
+**Nota**: O `NEXT_PUBLIC_DIRECTUS_TOKEN` é opcional. Se você quiser usar autenticação, você pode obter um token estático no painel do Directus (Settings > Access Tokens). Para desenvolvimento local, você pode deixar vazio se as coleções estiverem públicas.
+
+4. Inicie o servidor de desenvolvimento:
+
+```bash
+npm run dev
+# ou
+yarn dev
+# ou
+pnpm dev
+```
+
+5. Acesse a aplicação em: http://localhost:3000
+
+### Verificação
+
+Após seguir os passos acima, você deve conseguir:
+
+- ✅ Acessar o painel do Directus em http://localhost:8055
+- ✅ Ver as coleções `talents`, `internship_leaders` e `target_roles` no Directus
+- ✅ Acessar a interface de talentos em http://localhost:3000
+- ✅ Ver a listagem de talentos com filtros, busca e paginação funcionando
+
+### Comandos Úteis
+
+**Parar os serviços do backend:**
+```bash
+cd 01-interface-talent/directus
+docker compose -f docker-compose.yml down
+```
+
+**Ver logs do Directus:**
+```bash
+docker compose -f 01-interface-talent/directus/docker-compose.yml logs -f directus
+```
+
+**Ver logs do PostgreSQL:**
+```bash
+docker compose -f 01-interface-talent/directus/docker-compose.yml logs -f postgres
+```
+
+**Reiniciar os serviços:**
+```bash
+docker compose -f 01-interface-talent/directus/docker-compose.yml restart
+```
+
+**Limpar volumes e recriar do zero:**
+```bash
+cd 01-interface-talent/directus
+docker compose -f docker-compose.yml down -v
+docker compose -f docker-compose.yml up -d --build
+```
+
+### Solução de Problemas
+
+**Problema: Frontend não consegue conectar ao Directus**
+- Verifique se o Directus está rodando: `docker compose -f 01-interface-talent/directus/docker-compose.yml ps`
+- Verifique se `NEXT_PUBLIC_DIRECTUS_URL` no `.env.local` está correto
+- Verifique os logs do Directus para erros
+
+**Problema: CORS errors no console**
+- Verifique se `CORS_ORIGIN` no `.env` do Directus inclui `http://localhost:3000`
+- Reinicie o container do Directus após alterar variáveis de ambiente
+
+**Problema: Coleções não aparecem no Directus**
+- Execute o script `register-collections.sql` manualmente
+- Verifique se as tabelas foram criadas: `docker exec -it leapy_pg psql -U postgres -d leapy -c "\dt"`
+
+**Problema: Dados não aparecem**
+- Verifique se o `seed.sql` foi executado: `docker exec -it leapy_pg psql -U postgres -d leapy -c "SELECT COUNT(*) FROM talents;"`
+- Se necessário, recrie os containers: `docker compose -f 01-interface-talent/directus/docker-compose.yml down -v && docker compose -f 01-interface-talent/directus/docker-compose.yml up -d --build`
