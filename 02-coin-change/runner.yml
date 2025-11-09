@@ -1,2 +1,1 @@
-command: "node solution.js"
-workdir: "."
+command: "python3 solution.py"
